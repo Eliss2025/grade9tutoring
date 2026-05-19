@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grade 9 Tutoring AI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#home" aria-label="Grade 9 Tutoring AI home">
+        <span class="brand-mark">G9</span>
+        <span>
+          <strong>Grade 9 Tutoring AI</strong>
+          <small>GCSE English feedback</small>
+        </span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#mark">Mark</a>
+        <a href="#history">Saved</a>
+        <a href="#teacher">Teacher</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <div class="account-bar">
+        <span id="userBadge">Not signed in</span>
+        <button class="icon-button" id="signOutButton" type="button" hidden>Sign out</button>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AQA, Edexcel, OCR and Eduqas</p>
+          <h1>GCSE English feedback that feels like a tutor.</h1>
+          <p class="lede">
+            AI-powered feedback aligned to GCSE mark schemes - designed to
+            support revision, not replace official marking.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#mark">Mark my answer</a>
+            <a class="button ghost" href="#teacher">View teacher mode</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Example feedback card">
+          <div class="paper-strip">
+            <span>Estimated</span>
+            <strong>24/30</strong>
+          </div>
+          <div class="highlight-line good">AO1: Clear argument and relevant references</div>
+          <div class="highlight-line warn">AO2: Add closer word-level analysis</div>
+          <div class="highlight-line good">AO3: Context linked to writer's purpose</div>
+          <p>
+            Next target: zoom in on one key word in every paragraph and explain
+            how it shapes the reader's response.
+          </p>
+        </aside>
+      </section>
+
+      <section class="panel-band">
+        <div class="auth-panel" id="login">
+          <div>
+            <p class="eyebrow">Student login</p>
+            <h2>Try the student account flow</h2>
+            <p>
+              This local MVP saves accounts and essays on your computer. When
+              you add Supabase later, this becomes real cloud login.
+            </p>
+          </div>
+          <form id="loginForm" class="login-form">
+            <label>
+              Student or teacher name
+              <input id="loginName" type="text" value="Demo Student" required />
+            </label>
+            <label>
+              Email
+              <input id="loginEmail" type="email" value="student@example.com" required />
+            </label>
+            <label>
+              Role
+              <select id="loginRole">
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+              </select>
+            </label>
+            <button class="button primary" type="submit">Sign in</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="workspace" id="mark">
+        <div class="section-heading">
+          <p class="eyebrow">Student mode</p>
+          <h2>Mark my GCSE English answer</h2>
+          <p>
+            Choose the exam board, paste the answer, then generate a structured
+            GCSE feedback report. If an OpenAI key is configured, this calls the
+            real AI endpoint. Otherwise it uses a local demo marker.
+          </p>
+        </div>
+
+        <form class="mark-form" id="markForm">
+          <label>
+            Exam board
+            <select id="examBoard" required>
+              <option>AQA</option>
+              <option>Edexcel</option>
+              <option>OCR</option>
+              <option>Eduqas</option>
+            </select>
+          </label>
+
+          <label>
+            Task type
+            <select id="questionType" required>
+              <option>AQA Language Paper 1 Question 2</option>
+              <option>AQA Language Paper 1 Question 5</option>
+              <option>Macbeth essay</option>
+              <option>A Christmas Carol essay</option>
+              <option>Power and Conflict comparison</option>
+              <option>Unseen poetry</option>
+            </select>
+          </label>
+
+          <label class="full">
+            Question
+            <input
+              id="question"
+              type="text"
+              value="How does Shakespeare present ambition in Macbeth?"
+              required
+            />
+          </label>
+
+          <label class="full">
+            Student answer
+            <textarea id="answer" rows="10" required>Shakespeare presents ambition as dangerous because Macbeth starts as a brave soldier but becomes controlled by his desire for power. When Macbeth hears the witches, he begins to imagine being king. This shows that ambition can change a loyal person into someone who thinks about murder. The phrase "vaulting ambition" suggests that Macbeth knows his desire is excessive and risky. Shakespeare uses this metaphor to show ambition as something that overleaps itself, which makes the audience see Macbeth's downfall as partly his own fault. In Jacobean society, killing a king would be seen as going against God's order, so Macbeth's ambition also makes him unnatural.</textarea>
+          </label>
+
+          <div class="form-footer full">
+            <p>
+              Indicative feedback only. Final grades and assessment decisions
+              should come from teachers, schools, or official examiners.
+            </p>
+            <button class="button primary" id="markButton" type="submit">Generate feedback</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="feedback-panel" id="feedback" aria-live="polite" hidden>
+        <div class="section-heading">
+          <p class="eyebrow">Feedback report</p>
+          <h2 id="feedbackTitle">Indicative GCSE feedback</h2>
+        </div>
+
+        <div class="feedback-summary">
+          <div>
+            <span>Indicative level</span>
+            <strong id="levelOutput">Level 4</strong>
+          </div>
+          <div>
+            <span>Grade range</span>
+            <strong id="gradeOutput">6-7</strong>
+          </div>
+          <div>
+            <span>Next target</span>
+            <strong id="targetOutput">Zoom in on key words.</strong>
+          </div>
+        </div>
+
+        <div class="feedback-grid">
+          <article>
+            <h3>AO breakdown</h3>
+            <ul id="aoOutput"></ul>
+          </article>
+          <article>
+            <h3>WWW</h3>
+            <ul id="wwwOutput"></ul>
+          </article>
+          <article>
+            <h3>EBI</h3>
+            <ul id="ebiOutput"></ul>
+          </article>
+          <article>
+            <h3>Model paragraph upgrade</h3>
+            <p id="upgradeOutput"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="history" id="history">
+        <div class="section-heading">
+          <p class="eyebrow">Saved essays</p>
+          <h2>Your saved feedback</h2>
+          <p>Every generated report is saved locally and appears here.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Exam board</th>
+                <th>Task</th>
+                <th>Level</th>
+                <th>Target</th>
+              </tr>
+            </thead>
+            <tbody id="historyRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="teacher" id="teacher">
+        <div class="section-heading">
+          <p class="eyebrow">Teacher mode</p>
+          <h2>Class dashboard</h2>
+          <p>
+            Track patterns across saved submissions: AO gaps, grade ranges,
+            targets, and whole-class feedback priorities.
+          </p>
+        </div>
+        <div class="teacher-grid">
+          <div>
+            <span class="metric" id="totalSubmissions">0</span>
+            <p>saved submissions</p>
+          </div>
+          <div>
+            <span class="metric" id="ao2Weakness">0%</span>
+            <p>need closer AO2 analysis</p>
+          </div>
+          <div>
+            <span class="metric" id="ao3Weakness">0%</span>
+            <p>need stronger AO3 context links</p>
+          </div>
+        </div>
+        <div class="whole-class">
+          <h3>Whole-class feedback</h3>
+          <p id="classFeedback">Generate a few reports and class feedback will appear here.</p>
+        </div>
+      </section>
+
+      <section class="pricing" id="pricing">
+        <div class="section-heading">
+          <p class="eyebrow">Payments</p>
+          <h2>Stripe-ready pricing</h2>
+          <p>
+            The buttons call a local Stripe Checkout endpoint. Add your Stripe
+            secret key and price IDs to make them create real checkout sessions.
+          </p>
+        </div>
+        <div class="pricing-grid">
+          <article>
+            <h3>Free</h3>
+            <p class="price">GBP 0</p>
+            <p>1 answer per week for students testing the platform.</p>
+            <button class="button ghost" type="button" disabled>Current plan</button>
+          </article>
+          <article class="featured">
+            <h3>Student Pro</h3>
+            <p class="price">GBP 10/year</p>
+            <p>More marking, saved feedback, paragraph upgrades, targets.</p>
+            <button class="button primary checkout-button" data-plan="student" type="button">
+              Start student plan
+            </button>
+          </article>
+          <article>
+            <h3>Teacher</h3>
+            <p class="price">GBP 30/year</p>
+            <p>Class dashboard, AO tracking, exports, whole-class feedback.</p>
+            <button class="button primary checkout-button" data-plan="teacher" type="button">
+              Start teacher plan
+            </button>
+          </article>
+        </div>
+        <p class="status-note" id="paymentStatus"></p>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
